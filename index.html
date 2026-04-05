@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Birthday Surprise 🎉</title>
+
+<style>
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3,#fad0c4);
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(15px);
+  padding:40px;
+  border-radius:20px;
+  color:#fff;
+}
+
+h1{
+  font-size:2.8rem;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #fff;}
+  to{text-shadow:0 0 25px #ff4d6d;}
+}
+
+button{
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{transform:scale(1.1);}
+
+.message{display:none;margin-top:20px;font-size:1.5rem;}
+
+/* cake */
+.cake{
+  width:100px;
+  height:100px;
+  margin:20px auto;
+  background:#ffb6c1;
+  border-radius:10px;
+  position:relative;
+}
+
+.cake:before{
+  content:"🎂";
+  font-size:60px;
+  position:absolute;
+  top:-30px;
+  left:15px;
+}
+
+/* typing */
+.typing{
+  border-right:3px solid white;
+  white-space:nowrap;
+  overflow:hidden;
+  width:0;
+  animation:typing 4s steps(30,end) forwards;
+}
+
+@keyframes typing{
+  from{width:0}
+  to{width:100%}
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:1}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-birthday.mp3">
+</audio>
+
+<div class="container">
+<h1>🎂 Happy Birthday Didi 🎂</h1>
+
+<div class="cake" onclick="cutCake()"></div>
+<p>Click the cake 🎂</p>
+
+<button onclick="showLove()">Click for a surprise</button>
+<div id="loveMsg" class="message typing">I love u much ❤️</div>
+
+<button onclick="showSecret()">One secret message</button>
+<div id="secretMsg" class="message typing">জন্মদিনের গিফট উপলক্ষ্যে ukelele পাবি পূজার আগে আগে 🎁</div>
+
+</div>
+
+<script>
+function showLove(){
+ document.getElementById('loveMsg').style.display='block';
+}
+
+function showSecret(){
+ document.getElementById('secretMsg').style.display='block';
+}
+
+function cutCake(){
+ alert('Cake cut! 🎉 Happy Birthday!!!');
+}
+
+// hearts
+setInterval(()=>{
+ let heart=document.createElement('div');
+ heart.className='heart';
+ heart.innerHTML='❤';
+ heart.style.left=Math.random()*100+'vw';
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),6000);
+},300);
+
+</script>
+
+</body>
+</html>
